@@ -22,4 +22,9 @@ class SongRepositoryMock implements SongRepository {
       );
     });
   }
+
+  @override
+  Future<List<Song>> fetchSongsByArtistId(String artistId) async {
+    return _songs.where((song) => song.artistId == artistId).toList();
+  }
 }

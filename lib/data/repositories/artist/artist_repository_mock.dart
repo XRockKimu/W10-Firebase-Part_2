@@ -1,8 +1,10 @@
 import '../../../model/artist/artist.dart';
+import '../../../model/artist/comment.dart';
 import 'artist_repository.dart';
 
 class ArtistRepositoryMock implements ArtistRepository {
   final List<Artist> _artists = [];
+  final Map<String, List<Comment>> _comments = {};
 
   @override
   Future<List<Artist>> fetchArtists({bool forceFetch = false}) async {
@@ -19,5 +21,18 @@ class ArtistRepositoryMock implements ArtistRepository {
         orElse: () => throw Exception("No artist with id $id in the database"),
       );
     });
+  }
+
+  @override
+  Future<List<Comment>> fetchCommentsByArtistId(String artistId) async {
+    return _comments[artistId] ?? [];
+  }
+
+  @override
+  Future<void> postComment(String artistId, Comment comment) async {
+    if (!_comments.containsKey(artistId)) {
+      _comments[artistId] = [];
+    }
+    _comments[artistId]!.add(comment);
   }
 }

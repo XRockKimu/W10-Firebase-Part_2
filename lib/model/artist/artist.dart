@@ -13,6 +13,6 @@ class Artist {
 
   @override
   String toString() {
-    return 'Song(id: $id, name: $name, genre: $genre, genre: $genre)';
+    return 'Artist(id: $id, name: $name, genre: $genre, imageUrl: $imageUrl)';
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../screens/artists/artist_detail_screen.dart';
 import '../../../model/artist/artist.dart';
 
 class ArtistTile extends StatelessWidget {
@@ -20,6 +21,13 @@ class ArtistTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(15),
         ),
         child: ListTile(
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (context) => ArtistDetailScreen(artist: artist),
+              ),
+            );
+          },
           title: Text(artist.name),
           subtitle: Text("Genre: ${artist.genre}"),
           leading: CircleAvatar(

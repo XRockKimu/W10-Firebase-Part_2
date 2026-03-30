@@ -40,4 +40,10 @@ class SongRepositoryFirebase extends SongRepository {
 
   @override
   Future<Song?> fetchSongById(String id) async {}
+
+  @override
+  Future<List<Song>> fetchSongsByArtistId(String artistId) async {
+    final List<Song> allSongs = await fetchSongs();
+    return allSongs.where((song) => song.artistId == artistId).toList();
+  }
 }
